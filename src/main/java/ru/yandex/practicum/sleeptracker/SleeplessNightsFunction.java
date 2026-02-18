@@ -43,11 +43,11 @@ public class SleeplessNightsFunction implements Function<List<SleepingSession>, 
                     LocalTime endTime = end.toLocalTime();
 
 
-                    LocalTime night_start = LocalTime.of(0, 0);
-                    LocalTime night_end = LocalTime.of(6, 0);
+                    LocalTime nightStart = LocalTime.of(0, 0);
+                    LocalTime nightEnd = LocalTime.of(6, 0);
+                    
 
-
-                    return startTime.isBefore(night_end) && endTime.isAfter(night_start);
+                    return startTime.isBefore(nightEnd) && endTime.isAfter(nightStart);
                 })
                 .map(s -> s.getStart().toLocalDate())
                 .distinct()
