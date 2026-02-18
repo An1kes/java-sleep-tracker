@@ -35,18 +35,19 @@ public class ChronotypeFunction implements Function<List<SleepingSession>, Sleep
             return true;
         }
 
-        LocalTime NIGHT_START = LocalTime.MIDNIGHT;
-        LocalTime NIGHT_END = LocalTime.of(6, 0);
+        LocalTime nightStart = LocalTime.MIDNIGHT;
+        LocalTime nightEnd = LocalTime.of(6, 0);
         LocalTime startTime = start.toLocalTime();
         LocalTime endTime = end.toLocalTime();
 
-        return startTime.isBefore(NIGHT_END) && endTime.isAfter(NIGHT_START);
+        return startTime.isBefore(nightEnd) && endTime.isAfter(nightStart);
     }
 
     private Chronotype classifyNight(LocalTime startTime, LocalTime endTime) {
         if (startTime.isAfter(LocalTime.of(23, 0)) && endTime.isAfter(LocalTime.of(9, 0))) {
             return Chronotype.СОВА;
-        } else if (startTime.isBefore(LocalTime.of(22, 0)) && endTime.isBefore(LocalTime.of(7, 0))) {
+        } else if (startTime.isBefore(LocalTime.of(22, 0)) && endTime.isBefore(LocalTime.of(7,
+                0))) {
             return Chronotype.ЖАВОРОНОК;
         } else {
             return Chronotype.ГОЛУБЬ;
