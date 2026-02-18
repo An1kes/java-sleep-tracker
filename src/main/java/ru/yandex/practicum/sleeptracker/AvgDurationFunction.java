@@ -14,9 +14,8 @@ public class AvgDurationFunction implements Function<List<SleepingSession>, Slee
                 .orElse(0.0);
 
 
-        String formattedAvg = String.format("%.2f", avg);
-
-        return new SleepAnalysisResult("Средняя продолжительность сессии (мин)", formattedAvg);
+        return new SleepAnalysisResult("Средняя продолжительность сессии (Округлено до целого числа в мин)",
+                Math.round(avg));
     }
 }
 

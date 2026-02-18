@@ -36,7 +36,7 @@ public class SleepTrackerAppTest {
         AvgDurationFunction function = new AvgDurationFunction();
 
         SleepAnalysisResult result = function.apply(listSession);
-        assertEquals("345,38", result.getValue());  // Форматировано до 2 знаков
+        assertEquals(Long.valueOf(345), result.getValue());  // Форматировано до 2 знаков
     }
 
     @Test
