@@ -45,21 +45,20 @@ public class SleepTrackerApp {
                 case "1":
                     if (listSession != null) {
                         System.out.println("Лог снов уже загружен.");
-                        continue;
-                    }
-                    try {
+                    } else {
+                        try {
 
-                        listSleepLog = readSleepLog("src/main/resources/sleep_log.txt");
-                        listSession = createListSession(listSleepLog);
+                            listSleepLog = readSleepLog("src/main/resources/sleep_log.txt");
+                            listSession = createListSession(listSleepLog);
 
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
+                        } catch (IllegalArgumentException e) {
+                            System.out.println(e.getMessage());
+                        }
                     }
                     break;
                 case "2":
                     if (listSession == null) {
                         System.out.println("Сначала загрузите лог снов.");
-                        continue;
                     } else {
                         runAnalysis(listSession);
                     }

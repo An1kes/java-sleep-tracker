@@ -9,6 +9,7 @@ public class AvgDurationFunction implements Function<List<SleepingSession>, Slee
     @Override
     public SleepAnalysisResult apply(List<SleepingSession> sessions) {
         double avg = sessions.stream()
+                .filter(s -> s.getStart() != null && s.getEnd() != null)
                 .mapToLong(s -> Duration.between(s.getStart(), s.getEnd()).toMinutes())
                 .average()
                 .orElse(0.0);
